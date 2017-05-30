@@ -1,1 +1,1 @@
-zip下载地址
+创建这个分支的原因是由于前段时间想通过BTrace计算代码中HashMap的实际大小。一番查找发现BTraceUtils中自带的sizeOf无法计算HashMap中元素的大小结果随着HashMap中元素的增加一直都是一个定值。
