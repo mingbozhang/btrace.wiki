@@ -1,1 +1,8 @@
-创建这个分支的原因是由于前段时间想通过BTrace计算代码中HashMap的实际大小。一番查找发现BTraceUtils中自带的sizeOf无法计算HashMap中元素的大小结果随着HashMap中元素的增加一直都是一个定值。
+### 创建分支的原因
+前段时间想通过BTrace计算代码中HashMap的实际大小。一番查找发现BTraceUtils中自带的sizeOf无法计算HashMap的大小，每次计算出的值都是不变的，无论加多少元素进去。查看源码发现sizeOf直接调用的是java.lang.instrument.Instrumentation的getObjectSize。
+
+后来又发现了MemoryMeasurer这个项目，地址是：https://github.com/DimitrisAndreou/memory-measurer
+其中MemoryMeasurer.measureBytes方法可以检测对象的真实大小，包括HashMap。
+
+问题又来了，memory-measurer虽然好，但是检测线上对象不方便，而且没有办法使用BTrace提供的工具。
+一个想法诞生了：融合他们！
