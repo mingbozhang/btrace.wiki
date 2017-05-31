@@ -6,3 +6,23 @@
 
 问题又来了，memory-measurer虽然好，但是检测线上对象不方便，而且没有办法使用BTrace提供的工具。
 一个想法诞生了：融合他们！
+
+### 加了什么东西？
+现在主要是在BTraceUtils方法中加入了measureBytes方法可以像使用sizeOf那样使用它，返回的是对象的真实大小。我贴一下例子：
+<pre-formatted>
+package com.sun.btrace.samples;
+
+import com.sun.btrace.annotations.*;
+import static com.sun.btrace.BTraceUtils.*;
+
+@BTrace public class MeasureBytes {
+    @OnMethod(
+        clazz="javax.swing.JComponent",
+        method="<init>"
+    ) 
+    public static void onnew(@Self Object obj) {
+        println(Strings.concat("object of: ", Reflective.name(Reflective.classOf(obj))));
+        println(Strings.concat("measureBytes: ", Strings.str(measureBytes(obj))));
+    }
+}
+</pre-formatted>
