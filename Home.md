@@ -8,21 +8,21 @@
 一个想法诞生了：融合他们！
 
 ### 加了什么东西？
-现在主要是在BTraceUtils方法中加入了measureBytes方法可以像使用sizeOf那样使用它，返回的是对象的真实大小。我贴一下例子：
-<pre-formatted>
-package com.sun.btrace.samples;
-
+现在主要是在BTraceUtils方法中加入了measureBytes方法可以像使用sizeof那样使用它，返回的是对象的真实大小。我贴一下例子：
+ <pre>
 import com.sun.btrace.annotations.*;
 import static com.sun.btrace.BTraceUtils.*;
 
-@BTrace public class MeasureBytes {
+@BTrace public class Sizeof {
     @OnMethod(
-        clazz="javax.swing.JComponent",
-        method="<init>"
+        clazz="com.test.SomeClass",
+        method = "search", location = @Location(Kind.RETURN)
     ) 
-    public static void onnew(@Self Object obj) {
+    public static void onnew(@Return Object obj) {
         println(Strings.concat("object of: ", Reflective.name(Reflective.classOf(obj))));
-        println(Strings.concat("measureBytes: ", Strings.str(measureBytes(obj))));
+        println(Strings.concat(" size: ", Strings.str(sizeof(obj))));
+        println(Strings.concat(" measureBytes: ", Strings.str(measureBytes(obj))));
     }
 }
-</pre-formatted>
+<code>
+上面代码是检测目标JVM进程中com.test.SomeClass类执行search方法返回对象的大小。
